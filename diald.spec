@@ -4,7 +4,7 @@
 Group:        Networking/Daemons
 Name:         diald
 Version:      1.0
-Release:      5%{?dist}
+Release:      6%{?dist}
 License:      GNU General Public License
 
 Summary:      On demand link manager
@@ -18,8 +18,13 @@ Patch1:       diald-%{version}.proxy_slip.patch
 Patch2:       diald-%{version}.buffer.patch
 Patch3:       diald-%{version}.ticks.patch
 Patch4:       diald-%{version}.install.patch
+Patch5:       diald-fix-sys_errlist.patch
 
 %changelog
+* Thu Sep 24 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-6.sme
+- fix el9 missing sys_nerr sys_errlist
+- add flag -fcommon for el9
+
 * Wed Mar 13 2024 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-5.sme
 - do not build debug package [SME: 12504]
 
@@ -65,11 +70,13 @@ On demand link manager.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
 
 %build
+export CFLAGS="%{optflags} -fcommon"
 ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var \
 	--mandir=%{_mandir} 
-make  
+make %{?_smp_mflags}
 
 %install
 rm -rf "$RPM_BUILD_ROOT"

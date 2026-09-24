@@ -1,0 +1,25 @@
+diff -Nur diald-1.0.ori/log.c diald-1.0/log.c
+--- diald-1.0.ori/log.c	2001-06-16 15:51:39.000000000 -0400
++++ diald-1.0/log.c	2026-09-24 00:53:21.190196337 -0400
+@@ -11,6 +11,7 @@
+ #include <errno.h>
+ #include <stdio.h>
+ #include <stdarg.h>
++#include <string.h>
+ 
+ #include <diald.h>
+ 
+@@ -18,12 +19,7 @@
+ static char *
+ xstrerror(int n)
+ {
+-    static char	buf[30];
+-
+-    if (n >= 0 && n < sys_nerr)
+-	return (char *)sys_errlist[n];
+-    sprintf(buf, "Error code %d\n", n);
+-    return buf;
++    return strerror(n);
+ }
+ 
+ 
